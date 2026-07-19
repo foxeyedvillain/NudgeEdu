@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NudgeEdu</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Extra homepage styling (kept here so student.css styling remains untouched) */
+    :root {
+      --primary: #4f46e5;
+      --background: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --accent: #ef4444;
+      --muted: #64748b;
+      --success: #22c55e;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1200px circle at 10% 10%, rgba(79,70,229,0.12), transparent 40%),
+                  radial-gradient(900px circle at 90% 20%, rgba(239,68,68,0.10), transparent 35%),
+                  var(--background);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(79,70,229,0.16), rgba(239,68,68,0.14));
+      border: 1px solid rgba(79,70,229,0.25);
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,0.10);
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(8px);
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 10px 25px rgba(79,70,229,0.25);
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(79,70,229,0.30);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.65);
+      color: var(--text);
+      border: 1px solid rgba(15,23,42,0.12);
+      box-shadow: 0 8px 20px rgba(2,6,23,0.05);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .cta-row { justify-content: flex-start; }
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(15,23,42,0.10);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(2,6,23,0.06);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card:before {
+      content: "";
+      position: absolute;
+      inset: -80px -80px auto auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle at center, rgba(79,70,229,0.22), transparent 60%);
+      transform: rotate(12deg);
+      pointer-events: none;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(79,70,229,0.10);
+      border: 1px solid rgba(79,70,229,0.20);
+      font-weight: 800;
+      color: #3730a3;
+      font-size: 13px;
+    }
+
+    .hero h2 {
+      font-size: 44px;
+      line-height: 1.05;
+      margin: 14px 0;
+      letter-spacing: -0.8px;
+    }
+
+    @media (max-width: 480px) {
+      .hero h2 { font-size: 34px; }
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 0 18px;
+      max-width: 60ch;
+      font-weight: 600;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .feature-list { grid-template-columns: 1fr; }
+    }
+
+    .feature {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(15,23,42,0.10);
+    }
+
+    .feature .icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(79,70,229,0.12);
+      border: 1px solid rgba(79,70,229,0.20);
+      font-size: 16px;
+    }
+
+    .feature b {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    .feature span {
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .side-card {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(15,23,42,0.10);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 18px 50px rgba(2,6,23,0.05);
+    }
+
+    .side-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .progress {
+      margin-top: 10px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar {
+      background: rgba(2,6,23,0.06);
+      border: 1px solid rgba(2,6,23,0.08);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #06b6d4);
+      border-radius: 999px;
+      transition: width 0.7s ease;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-top: 14px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: rgba(100,116,139,0.95);
+      font-weight: 700;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="index.html" aria-label="NudgeEdu Home">
+          <div class="logo">🎓</div>
+          <div>
+            <h1>NudgeEdu</h1>
+            <small>Stay on top of your tasks</small>
+          </div>
+        </a>
+
+        <div class="cta-row">
+          <div class="pill" id="pendingPill">Loading…</div>
+          <a class="btn btn-ghost" href="student.html">Open Dashboard ➜</a>
+        </div>
+      </div>
+
+      <section class="grid">
+        <div class="hero-card">
+          <div class="kicker">⚡ Smart reminders for students</div>
+          <h2>Never miss a deadline.</h2>
+          <p>
+            Add assignments, tests, and exams on your student page.
+            Mark them done when completed—NudgeEdu keeps your focus on what matters next.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature">
+              <div class="icon">🗓️</div>
+              <div>
+                <b>Track due dates</b>
+                <span>See upcoming deadlines in one view.</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="icon">✅</div>
+              <div>
+                <b>Mark progress</b>
+                <span>Completed tasks get highlighted.</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="icon">🔔</div>
+              <div>
+                <b>Gentle nudges</b>
+                <span>Notifications can remind you of pending work.</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="icon">📌</div>
+              <div>
+                <b>Simple workflow</b>
+                <span>Fast add → quick complete.</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="student.html">Go to Student Tasks</a>
+            <button class="btn btn-ghost" type="button" id="copyLinkBtn">Copy Dashboard Link</button>
+          </div>
+
+          <div class="footer-note">Tip: Open the student page to manage tasks with AngularJS.</div>
+        </div>
+
+        <aside class="side-card">
+          <h3>Today’s Snapshot</h3>
+          <div class="progress">
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <span style="color:var(--muted); font-weight:800; font-size:13px;">Focus score</span>
+                <span style="font-weight:900; font-size:13px;" id="scoreLabel">0%</span>
+              </div>
+              <div class="bar"><i id="scoreBar"></i></div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <span style="color:var(--muted); font-weight:800; font-size:13px;">Pending items</span>
+                <span style="font-weight:900; font-size:13px;" id="pendingCount">—</span>
+              </div>
+              <div class="bar"><i id="pendingBar" style="background: linear-gradient(90deg, #ef4444, #f59e0b);"></i></div>
+            </div>
+          </div>
+
+          <div class="hint">
+            This homepage is purely UI.
+            The task logic lives in <b>student.html</b> with <b>app.js</b>.
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const pill = document.getElementById('pendingPill');
+      const pendingCountEl = document.getElementById('pendingCount');
+      const scoreLabel = document.getElementById('scoreLabel');
+      const scoreBar = document.getElementById('scoreBar');
+      const pendingBar = document.getElementById('pendingBar');
+      const copyBtn = document.getElementById('copyLinkBtn');
+
+      function setProgress(pending) {
+        const total = Math.max(pending, 1);
+        // Fake snapshot for homepage (no shared state yet)
+        const focus = Math.max(20, 100 - pending * 18);
+        scoreLabel.textContent = focus + '%';
+        scoreBar.style.width = focus + '%';
+
+        const pendingPct = Math.min(100, pending * 22);
+        pendingCountEl.textContent = pending;
+        pendingBar.style.width = pendingPct + '%';
+      }
+
+      // Try reading pending count from student page if user visited earlier.
+      try {
+        const cached = localStorage.getItem('nudgedu_pending');
+        const pending = cached ? parseInt(cached, 10) : 2;
+        setProgress(pending);
+        pill.textContent = 'Pending: ' + pending;
+      } catch (e) {
+        pill.textContent = 'Pending: 2';
+        setProgress(2);
+      }
+
+      // Update cache when possible (student.html can set it too later)
+      copyBtn.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(window.location.origin + '/student.html');
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => (copyBtn.textContent = 'Copy Dashboard Link'), 900);
+        } catch (err) {
+          alert('Copy failed. URL: ' + window.location.origin + '/student.html');
+        }
+      });
+    })();
+  </script>
+
+  <!-- NOTE: student.html uses AngularJS; homepage is plain HTML/CSS/JS -->
+</body>
+</html>

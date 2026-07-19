@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="studentReminderApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AngularJS Student Reminder System</title>
+    <!-- AngularJS CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body ng-controller="TaskController">
+
+<div class="container">
+    <header>
+        <h1>🎓 Student Task System (AngularJS)</h1>
+    </header>
+
+    <!-- UI Alert Directive if tasks are pending -->
+    <div class="alert-box" ng-if="getPendingCount() > 0">
+        ⚠️ Attention! You have {{ getPendingCount() }} pending item(s).
+    </div>
+
+
+    <!-- Task Input Form -->
+    <div class="card">
+        <h3>Add New Pending Work</h3>
+        <form ng-submit="addTask()" class="form-group">
+            <div>
+                <label style="display:block; margin-bottom:4px; font-size:12px;">Task Name</label>
+                <input type="text" ng-model="newTask.title" placeholder="e.g., Math Assignment 3" required style="width:90%">
+            </div>
+            <div>
+                <label style="display:block; margin-bottom:4px; font-size:12px;">Type</label>
+                <select ng-model="newTask.type" ng-init="newTask.type='Assignment'">
+                    <option value="Assignment">Assignment</option>
+                    <option value="Test">Test</option>
+                    <option value="Exam">Exam</option>
+                </select>
+            </div>
+            <div>
+                <label style="display:block; margin-bottom:4px; font-size:12px;">Due Date</label>
+                <input type="date" ng-model="newTask.date" required>
+            </div>
+            <button type="submit">Add Task</button>
+        </form>
+    </div>
+
+    <!-- Active Tasks Dashboard -->
+    <div class="card">
+        <h3>Your Upcoming Deadlines</h3>
+        <ul class="task-list">
+            <!-- Loop through tasks using ng-repeat -->
+            <li ng-repeat="task in tasks" class="task-item" ng-class="{'completed': task.completed}">
+                <div class="task-details">
+                    <span class="task-title">{{ task.title }}</span>
+                    <span class="task-meta">
+                        <span class="badge">{{ task.type }}</span> | Due: {{ task.date | date:'yyyy-MM-dd' }}
+                    </span>
+                </div>
+                <button class="btn-complete" ng-if="!task.completed" ng-click="completeTask(task)">
+                    Mark Done
+                </button>
+                <span ng-if="task.completed">✅ Completed</span>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
